@@ -1,0 +1,1235 @@
+{
+ "live": {
+  "agents": [
+   {
+    "name": "careers",
+    "team": "Web",
+    "what": "Reads company job feeds directly",
+    "running": false,
+    "doing": "",
+    "since": null,
+    "next": null,
+    "every": 30,
+    "paused": false,
+    "last": 1798294721.536371,
+    "ok": 1,
+    "note": "",
+    "runs": 1,
+    "found": 0,
+    "errors": 0,
+    "calls": 0,
+    "usd": 0
+   },
+   {
+    "name": "webscout",
+    "team": "Web",
+    "what": "Searches the web across job platforms",
+    "running": false,
+    "doing": "",
+    "since": null,
+    "next": null,
+    "every": 90,
+    "paused": false,
+    "last": 1798294531.536371,
+    "ok": 1,
+    "note": "",
+    "runs": 1,
+    "found": 1,
+    "errors": 0,
+    "calls": 0,
+    "usd": 0
+   },
+   {
+    "name": "boards",
+    "team": "Email",
+    "what": "Reads job alerts from Internshala, LinkedIn, Indeed and others",
+    "running": false,
+    "doing": "",
+    "since": null,
+    "next": null,
+    "every": 15,
+    "paused": false,
+    "last": 1798294341.536371,
+    "ok": 1,
+    "note": "",
+    "runs": 1,
+    "found": 2,
+    "errors": 0,
+    "calls": 0,
+    "usd": 0
+   },
+   {
+    "name": "linkedin",
+    "team": "LinkedIn",
+    "what": "Finds recruiters and hiring managers for you to message",
+    "running": false,
+    "doing": "",
+    "since": null,
+    "next": null,
+    "every": 120,
+    "paused": false,
+    "last": 1798294151.536371,
+    "ok": 1,
+    "note": "",
+    "runs": 1,
+    "found": 3,
+    "errors": 0,
+    "calls": 0,
+    "usd": 0
+   },
+   {
+    "name": "founders",
+    "team": "Email",
+    "what": "Finds startup founders and their published business emails",
+    "running": false,
+    "doing": "",
+    "since": null,
+    "next": null,
+    "every": 180,
+    "paused": false,
+    "last": 1798293961.536371,
+    "ok": 1,
+    "note": "",
+    "runs": 1,
+    "found": 0,
+    "errors": 0,
+    "calls": 0,
+    "usd": 0
+   },
+   {
+    "name": "contacts",
+    "team": "Email",
+    "what": "Finds emails that founders' companies publish on their own sites",
+    "running": false,
+    "doing": "",
+    "since": null,
+    "next": null,
+    "every": 60,
+    "paused": false,
+    "last": 1798293771.536371,
+    "ok": 1,
+    "note": "",
+    "runs": 1,
+    "found": 1,
+    "errors": 0,
+    "calls": 0,
+    "usd": 0
+   },
+   {
+    "name": "matcher",
+    "team": "Scoring and writing",
+    "what": "Scores every job against your profile",
+    "running": false,
+    "doing": "",
+    "since": null,
+    "next": null,
+    "every": 5,
+    "paused": false,
+    "last": 1798293581.536371,
+    "ok": 1,
+    "note": "",
+    "runs": 1,
+    "found": 2,
+    "errors": 0,
+    "calls": 0,
+    "usd": 0
+   },
+   {
+    "name": "writer",
+    "team": "Scoring and writing",
+    "what": "Drafts applications, LinkedIn notes and emails",
+    "running": false,
+    "doing": "",
+    "since": null,
+    "next": null,
+    "every": 10,
+    "paused": false,
+    "last": 1798293391.536371,
+    "ok": 1,
+    "note": "",
+    "runs": 1,
+    "found": 3,
+    "errors": 0,
+    "calls": 0,
+    "usd": 0
+   },
+   {
+    "name": "forms",
+    "team": "Scoring and writing",
+    "what": "Reads application forms and prepares your answers",
+    "running": false,
+    "doing": "",
+    "since": null,
+    "next": null,
+    "every": 10,
+    "paused": false,
+    "last": 1798293201.536371,
+    "ok": 1,
+    "note": "",
+    "runs": 1,
+    "found": 0,
+    "errors": 0,
+    "calls": 0,
+    "usd": 0
+   },
+   {
+    "name": "checker",
+    "team": "Web",
+    "what": "Removes jobs that have closed",
+    "running": false,
+    "doing": "",
+    "since": null,
+    "next": null,
+    "every": 60,
+    "paused": false,
+    "last": 1798293011.536371,
+    "ok": 1,
+    "note": "",
+    "runs": 1,
+    "found": 1,
+    "errors": 0,
+    "calls": 0,
+    "usd": 0
+   },
+   {
+    "name": "inbox",
+    "team": "Email",
+    "what": "Watches for replies and drafts answers",
+    "running": false,
+    "doing": "",
+    "since": null,
+    "next": null,
+    "every": 15,
+    "paused": false,
+    "last": 1798292821.536371,
+    "ok": 1,
+    "note": "",
+    "runs": 1,
+    "found": 2,
+    "errors": 0,
+    "calls": 0,
+    "usd": 0
+   },
+   {
+    "name": "brief",
+    "team": "Brief",
+    "what": "Morning list, end-of-day brief, Sunday review and backup",
+    "running": false,
+    "doing": "",
+    "since": null,
+    "next": null,
+    "every": 15,
+    "paused": false,
+    "last": 1798292631.536371,
+    "ok": 1,
+    "note": "",
+    "runs": 1,
+    "found": 3,
+    "errors": 0,
+    "calls": 0,
+    "usd": 0
+   }
+  ],
+  "waiting": {
+   "application": 4,
+   "founder": 1,
+   "linkedin": 1
+  },
+  "spent": 0.0,
+  "budget": 3.0,
+  "sample": true,
+  "now": 1798294721.624408,
+  "activity": [
+   {
+    "id": 12,
+    "agent": "brief",
+    "ended": 1798292631.536371,
+    "ok": 1,
+    "found": 3,
+    "note": ""
+   },
+   {
+    "id": 11,
+    "agent": "inbox",
+    "ended": 1798292821.536371,
+    "ok": 1,
+    "found": 2,
+    "note": ""
+   },
+   {
+    "id": 10,
+    "agent": "checker",
+    "ended": 1798293011.536371,
+    "ok": 1,
+    "found": 1,
+    "note": ""
+   },
+   {
+    "id": 8,
+    "agent": "writer",
+    "ended": 1798293391.536371,
+    "ok": 1,
+    "found": 3,
+    "note": ""
+   },
+   {
+    "id": 7,
+    "agent": "matcher",
+    "ended": 1798293581.536371,
+    "ok": 1,
+    "found": 2,
+    "note": ""
+   },
+   {
+    "id": 6,
+    "agent": "contacts",
+    "ended": 1798293771.536371,
+    "ok": 1,
+    "found": 1,
+    "note": ""
+   },
+   {
+    "id": 4,
+    "agent": "linkedin",
+    "ended": 1798294151.536371,
+    "ok": 1,
+    "found": 3,
+    "note": ""
+   },
+   {
+    "id": 3,
+    "agent": "boards",
+    "ended": 1798294341.536371,
+    "ok": 1,
+    "found": 2,
+    "note": ""
+   },
+   {
+    "id": 2,
+    "agent": "webscout",
+    "ended": 1798294531.536371,
+    "ok": 1,
+    "found": 1,
+    "note": ""
+   }
+  ]
+ },
+ "queue": [
+  {
+   "id": 4,
+   "kind": "application",
+   "title": "Machine learning intern at Saffron Grid",
+   "recipient": "",
+   "subject": "",
+   "body": "Hello Saffron Grid team,\n\nForecasting work on small solar sites matches your meter project. I would like to spend May to August 2027 working with you in Dubai.\n\nAlex",
+   "link": "https://example.com/jobs/saffron",
+   "score": 86,
+   "error": "",
+   "created": 1798294721.53817,
+   "ats": 75,
+   "gaps": "Not on your resume: Kubernetes. Add only what is true in resume.yaml. On an older resume, confirm in resume.yaml: Kubernetes. No email on this PDF yet: run python run.py setup. contact details missing",
+   "status": "pending",
+   "location": "Dubai",
+   "why": "Forecasting work on small solar sites matches your meter project",
+   "live": "open",
+   "checked": 0.0,
+   "company": "Saffron Grid",
+   "form_state": null,
+   "fields": [],
+   "form_note": null,
+   "person_note": null,
+   "person_role": null,
+   "person_source": null,
+   "window": false,
+   "has_resume": true,
+   "match": {
+    "asks": [
+     {
+      "text": "PyTorch",
+      "required": true,
+      "line": 0
+     },
+     {
+      "text": "Time-series forecasting",
+      "required": true,
+      "line": 1
+     },
+     {
+      "text": "Docker",
+      "required": true,
+      "line": 2
+     },
+     {
+      "text": "Kubernetes",
+      "required": true,
+      "line": null
+     }
+    ],
+    "lines": [
+     {
+      "where": "Rehab Tracker",
+      "text": "Forecasts recovery from daily phone checks with a small PyTorch model."
+     },
+     {
+      "where": "Project",
+      "text": "Campus Meter: Time-series forecasting of next-hour demand for 40 power meters."
+     },
+     {
+      "where": "Skills",
+      "text": "FastAPI, React, Docker, Git, PostgreSQL"
+     }
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "kind": "application",
+   "title": "AI product intern at Majlis Health",
+   "recipient": "",
+   "subject": "",
+   "body": "Hello Majlis Health team,\n\nClinic booking tools match your last internship. I would like to spend May to August 2027 working with you in Abu Dhabi.\n\nAlex",
+   "link": "https://example.com/jobs/majlis",
+   "score": 78,
+   "error": "",
+   "created": 1798294721.579613,
+   "ats": null,
+   "gaps": "The post names too few skills to score. Open it and check the full description. No email on this PDF yet: run python run.py setup. contact details missing",
+   "status": "pending",
+   "location": "Abu Dhabi",
+   "why": "Clinic booking tools match your last internship",
+   "live": "open",
+   "checked": 0.0,
+   "company": "Majlis Health",
+   "form_state": null,
+   "fields": [],
+   "form_note": null,
+   "person_note": null,
+   "person_role": null,
+   "person_source": null,
+   "window": false,
+   "has_resume": true,
+   "match": {
+    "asks": [
+     {
+      "text": "AI agents",
+      "required": true,
+      "line": 0
+     },
+     {
+      "text": "FastAPI",
+      "required": true,
+      "line": 1
+     },
+     {
+      "text": "PostgreSQL",
+      "required": true,
+      "line": 1
+     }
+    ],
+    "lines": [
+     {
+      "where": "Rehab Tracker",
+      "text": "Runs AI agents that answer common questions and hand medical ones to a person."
+     },
+     {
+      "where": "Software Intern",
+      "text": "Built a booking service with FastAPI and PostgreSQL, used by three clinics."
+     }
+    ]
+   }
+  },
+  {
+   "id": 6,
+   "kind": "application",
+   "title": "Computer vision intern at Oryx Mobility",
+   "recipient": "",
+   "subject": "",
+   "body": "Hello Oryx Mobility team,\n\nStreet-scene models match your skills; they also want C++. I would like to spend May to August 2027 working with you in Dubai.\n\nAlex",
+   "link": "https://example.com/jobs/oryx",
+   "score": 74,
+   "error": "",
+   "created": 1798294721.599777,
+   "ats": null,
+   "gaps": "The post names too few skills to score. Open it and check the full description. Not on your resume: C++. Add only what is true in resume.yaml. No email on this PDF yet: run python run.py setup. contact details missing",
+   "status": "pending",
+   "location": "Dubai",
+   "why": "Street-scene models match your skills; they also want C++",
+   "live": "open",
+   "checked": 0.0,
+   "company": "Oryx Mobility",
+   "form_state": "ready",
+   "fields": [
+    {
+     "label": "First name",
+     "type": "text",
+     "required": true,
+     "options": [],
+     "answer": "Alex",
+     "how": "profile"
+    },
+    {
+     "label": "Do you need visa sponsorship?",
+     "type": "combo",
+     "required": true,
+     "options": [
+      "Yes",
+      "No"
+     ],
+     "answer": "",
+     "how": "yours"
+    },
+    {
+     "label": "Which offices suit you?",
+     "type": "checkbox",
+     "required": true,
+     "options": [
+      "Dubai",
+      "Abu Dhabi"
+     ],
+     "answer": "",
+     "how": "yours"
+    }
+   ],
+   "form_note": "",
+   "person_note": null,
+   "person_role": null,
+   "person_source": null,
+   "window": false,
+   "has_resume": true,
+   "match": {
+    "asks": [
+     {
+      "text": "Computer Vision",
+      "required": true,
+      "line": 0
+     },
+     {
+      "text": "Python",
+      "required": true,
+      "line": 1
+     },
+     {
+      "text": "C++",
+      "required": true,
+      "line": null
+     }
+    ],
+    "lines": [
+     {
+      "where": "Skills",
+      "text": "PyTorch, LLMs, RAG, Time-series forecasting, Computer Vision"
+     },
+     {
+      "where": "Skills",
+      "text": "Python, SQL, TypeScript"
+     }
+    ]
+   }
+  },
+  {
+   "id": 1,
+   "kind": "application",
+   "title": "AI Agent Intern, Summer 2027 at Example Robotics",
+   "recipient": "",
+   "subject": "",
+   "body": "I'm an engineering undergraduate who builds agentic AI systems. My rehabilitation tracker placed 2nd in a national student contest.",
+   "link": "https://example.com/jobs/1",
+   "score": 72,
+   "error": "Check before you submit: visa sponsorship; exact start date",
+   "created": 1798294721.537604,
+   "ats": null,
+   "gaps": "",
+   "status": "pending",
+   "location": "Dubai",
+   "why": "Agent work matches; visa support not stated",
+   "live": "",
+   "checked": 0.0,
+   "company": "Example Robotics",
+   "form_state": null,
+   "fields": [],
+   "form_note": null,
+   "person_note": null,
+   "person_role": null,
+   "person_source": null,
+   "window": false,
+   "has_resume": false,
+   "match": {
+    "asks": [],
+    "lines": []
+   }
+  },
+  {
+   "id": 2,
+   "kind": "founder",
+   "title": "Sam Sample, Co-founder at Sample Labs",
+   "recipient": "hello@example.com",
+   "subject": "Summer intern for your clinic agent",
+   "body": "Hi Sam,\n\nI saw that Sample Labs launched a scheduling agent for clinics. I'm an engineering undergraduate, and my rehabilitation tracker placed 2nd in a national student contest.\n\nI'd like to intern with you in Dubai from May to August 2027. Could we talk for 15 minutes next week?\n\nAlex",
+   "link": "https://example.com/about",
+   "score": 0,
+   "error": "",
+   "created": 1798294721.537698,
+   "ats": null,
+   "gaps": "",
+   "status": "pending",
+   "location": null,
+   "why": null,
+   "live": null,
+   "checked": null,
+   "company": null,
+   "form_state": null,
+   "fields": [],
+   "form_note": null,
+   "person_note": "Launched a scheduling agent for clinics this month.",
+   "person_role": "Co-founder",
+   "person_source": "https://example.com/about",
+   "window": false,
+   "has_resume": false,
+   "match": {
+    "asks": [],
+    "lines": []
+   }
+  },
+  {
+   "id": 3,
+   "kind": "linkedin",
+   "title": "Riya Example, Talent Partner at Example Robotics",
+   "recipient": "",
+   "subject": "",
+   "body": "Hi Riya, I build agentic AI systems and just applied for your summer AI intern role in Dubai. Could I ask you one question about the team?",
+   "link": "",
+   "score": 0,
+   "error": "",
+   "created": 1798294721.537785,
+   "ats": null,
+   "gaps": "",
+   "status": "pending",
+   "location": null,
+   "why": null,
+   "live": null,
+   "checked": null,
+   "company": null,
+   "form_state": null,
+   "fields": [],
+   "form_note": null,
+   "person_note": "Hiring for the summer intern group.",
+   "person_role": "Talent Partner",
+   "person_source": "",
+   "window": false,
+   "has_resume": false,
+   "match": {
+    "asks": [],
+    "lines": []
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "id": 7,
+   "title": "Marketing intern",
+   "company": "Palmline",
+   "location": "Sharjah",
+   "url": "https://example.com/jobs/palmline",
+   "source": "web search",
+   "description": "We need: Copywriting.",
+   "found": 1798294721.6212249,
+   "score": 23,
+   "why": "Not an engineering role",
+   "status": "scored",
+   "live": "open",
+   "checked": 0.0,
+   "wanted": 0
+  },
+  {
+   "id": 6,
+   "title": "Data analyst intern",
+   "company": "Falaj Water",
+   "location": "Al Ain",
+   "url": "https://example.com/jobs/falaj",
+   "source": "web search",
+   "description": "We need: SQL, Power BI.",
+   "found": 1798294721.620919,
+   "score": 41,
+   "why": "Mostly reporting work, and it starts in January",
+   "status": "scored",
+   "live": "open",
+   "checked": 0.0,
+   "wanted": 0
+  },
+  {
+   "id": 5,
+   "title": "Computer vision intern",
+   "company": "Oryx Mobility",
+   "location": "Dubai",
+   "url": "https://example.com/jobs/oryx",
+   "source": "web search",
+   "description": "We need: Computer Vision, Python, C++.",
+   "found": 1798294721.599524,
+   "score": 74,
+   "why": "Street-scene models match your skills; they also want C++",
+   "status": "drafted",
+   "live": "open",
+   "checked": 0.0,
+   "wanted": 0
+  },
+  {
+   "id": 4,
+   "title": "AI product intern",
+   "company": "Majlis Health",
+   "location": "Abu Dhabi",
+   "url": "https://example.com/jobs/majlis",
+   "source": "web search",
+   "description": "We need: AI agents, FastAPI, PostgreSQL.",
+   "found": 1798294721.5793421,
+   "score": 78,
+   "why": "Clinic booking tools match your last internship",
+   "status": "drafted",
+   "live": "open",
+   "checked": 0.0,
+   "wanted": 0
+  },
+  {
+   "id": 3,
+   "title": "Machine learning intern",
+   "company": "Saffron Grid",
+   "location": "Dubai",
+   "url": "https://example.com/jobs/saffron",
+   "source": "web search",
+   "description": "We need: PyTorch, Time-series forecasting, Docker, Kubernetes.",
+   "found": 1798294721.537907,
+   "score": 86,
+   "why": "Forecasting work on small solar sites matches your meter project",
+   "status": "drafted",
+   "live": "open",
+   "checked": 0.0,
+   "wanted": 0
+  },
+  {
+   "id": 2,
+   "title": "Machine Learning Intern",
+   "company": "Sample Health",
+   "location": "Abu Dhabi",
+   "url": "https://example.com/jobs/2",
+   "source": "internshala.com",
+   "description": "",
+   "found": 1798294721.536813,
+   "score": 58,
+   "why": "Six-month minimum clashes with your dates",
+   "status": "scored",
+   "live": "",
+   "checked": 0.0,
+   "wanted": 0
+  },
+  {
+   "id": 1,
+   "title": "AI Agent Intern, Summer 2027",
+   "company": "Example Robotics",
+   "location": "Dubai",
+   "url": "https://example.com/jobs/1",
+   "source": "web search",
+   "description": "",
+   "found": 1798294721.536612,
+   "score": 72,
+   "why": "Agent work matches; visa support not stated",
+   "status": "drafted",
+   "live": "",
+   "checked": 0.0,
+   "wanted": 0
+  }
+ ],
+ "people": [
+  {
+   "id": 2,
+   "name": "Riya Example",
+   "role": "Talent Partner",
+   "company": "Example Robotics",
+   "kind": "recruiter",
+   "url": "",
+   "email": "",
+   "evidence": "",
+   "note": "Hiring for the summer intern group.",
+   "found": 1798294721.537382,
+   "status": "drafted"
+  },
+  {
+   "id": 1,
+   "name": "Sam Sample",
+   "role": "Co-founder",
+   "company": "Sample Labs",
+   "kind": "founder",
+   "url": "",
+   "email": "hello@example.com",
+   "evidence": "https://example.com/about",
+   "note": "Launched a scheduling agent for clinics this month.",
+   "found": 1798294721.5372071,
+   "status": "drafted"
+  }
+ ],
+ "pipeline": [
+  {
+   "id": 7,
+   "kind": "founder",
+   "title": "Noor Example, Founder at Dune Works",
+   "link": "",
+   "acted": 1798208321.536371,
+   "recipient": "",
+   "body": "Sent earlier.",
+   "stage": "sent"
+  },
+  {
+   "id": 8,
+   "kind": "application",
+   "title": "Robotics intern at Barjeel Labs",
+   "link": "",
+   "acted": 1798121921.536371,
+   "recipient": "",
+   "body": "Sent earlier.",
+   "stage": "sent"
+  },
+  {
+   "id": 9,
+   "kind": "application",
+   "title": "Backend intern at Creek Cloud",
+   "link": "",
+   "acted": 1797949121.536371,
+   "recipient": "",
+   "body": "Sent earlier.",
+   "stage": "reply"
+  },
+  {
+   "id": 10,
+   "kind": "founder",
+   "title": "Omar Sample, CTO at Falcon Maps",
+   "link": "",
+   "acted": 1797776321.536371,
+   "recipient": "",
+   "body": "Sent earlier.",
+   "stage": "interview"
+  },
+  {
+   "id": 11,
+   "kind": "application",
+   "title": "Web intern at Tidepool",
+   "link": "",
+   "acted": 1797517121.536371,
+   "recipient": "",
+   "body": "Sent earlier.",
+   "stage": "rejected"
+  }
+ ],
+ "insights": {
+  "days": [
+   {
+    "day": "2026-12-13",
+    "found": 0,
+    "good": 0,
+    "sent": 0,
+    "usd": 0
+   },
+   {
+    "day": "2026-12-14",
+    "found": 0,
+    "good": 0,
+    "sent": 0,
+    "usd": 0
+   },
+   {
+    "day": "2026-12-15",
+    "found": 0,
+    "good": 0,
+    "sent": 0,
+    "usd": 0
+   },
+   {
+    "day": "2026-12-16",
+    "found": 0,
+    "good": 0,
+    "sent": 0,
+    "usd": 0
+   },
+   {
+    "day": "2026-12-17",
+    "found": 0,
+    "good": 0,
+    "sent": 1,
+    "usd": 0
+   },
+   {
+    "day": "2026-12-18",
+    "found": 0,
+    "good": 0,
+    "sent": 0,
+    "usd": 0
+   },
+   {
+    "day": "2026-12-19",
+    "found": 0,
+    "good": 0,
+    "sent": 0,
+    "usd": 0
+   },
+   {
+    "day": "2026-12-20",
+    "found": 0,
+    "good": 0,
+    "sent": 1,
+    "usd": 0
+   },
+   {
+    "day": "2026-12-21",
+    "found": 0,
+    "good": 0,
+    "sent": 0,
+    "usd": 0
+   },
+   {
+    "day": "2026-12-22",
+    "found": 0,
+    "good": 0,
+    "sent": 1,
+    "usd": 0
+   },
+   {
+    "day": "2026-12-23",
+    "found": 0,
+    "good": 0,
+    "sent": 0,
+    "usd": 0
+   },
+   {
+    "day": "2026-12-24",
+    "found": 0,
+    "good": 0,
+    "sent": 1,
+    "usd": 0
+   },
+   {
+    "day": "2026-12-25",
+    "found": 0,
+    "good": 0,
+    "sent": 1,
+    "usd": 0
+   },
+   {
+    "day": "2026-12-26",
+    "found": 7,
+    "good": 4,
+    "sent": 0,
+    "usd": 0
+   }
+  ],
+  "hours": [
+   {
+    "hour": 19,
+    "agent": "boards",
+    "n": 1
+   },
+   {
+    "hour": 19,
+    "agent": "brief",
+    "n": 1
+   },
+   {
+    "hour": 19,
+    "agent": "careers",
+    "n": 1
+   },
+   {
+    "hour": 19,
+    "agent": "checker",
+    "n": 1
+   },
+   {
+    "hour": 19,
+    "agent": "contacts",
+    "n": 1
+   },
+   {
+    "hour": 19,
+    "agent": "forms",
+    "n": 1
+   },
+   {
+    "hour": 19,
+    "agent": "founders",
+    "n": 1
+   },
+   {
+    "hour": 19,
+    "agent": "inbox",
+    "n": 1
+   },
+   {
+    "hour": 19,
+    "agent": "linkedin",
+    "n": 1
+   },
+   {
+    "hour": 19,
+    "agent": "matcher",
+    "n": 1
+   },
+   {
+    "hour": 19,
+    "agent": "webscout",
+    "n": 1
+   },
+   {
+    "hour": 19,
+    "agent": "writer",
+    "n": 1
+   }
+  ],
+  "sources": [
+   {
+    "source": "web search",
+    "n": 6,
+    "good": 4
+   },
+   {
+    "source": "internshala.com",
+    "n": 1,
+    "good": 0
+   }
+  ],
+  "funnel": [
+   {
+    "step": "Jobs found",
+    "n": 7
+   },
+   {
+    "step": "Good fit",
+    "n": 4
+   },
+   {
+    "step": "Sent",
+    "n": 5
+   },
+   {
+    "step": "Interviews",
+    "n": 1
+   },
+   {
+    "step": "Offers",
+    "n": 0
+   }
+  ],
+  "emails": 2,
+  "replies": 1
+ },
+ "briefs": [
+  {
+   "name": "Today so far",
+   "text": "# Internship brief, Saturday 26 December 2026\n\n## What you did\n- Nothing was submitted or sent today.\n\n## What the agents did\n- Found 7 new openings, 4 of them a good fit (65 or higher)\n- Found 1 recruiters or managers and 1 founders\n- Drafted 7 applications, 1 LinkedIn notes and 3 emails\n- **Web** - careers: 1 runs; webscout: 1 runs; checker: 1 runs\n- **Email** - boards: 1 runs; founders: 1 runs; contacts: 1 runs; inbox: 1 runs\n- **LinkedIn** - linkedin: 1 runs\n- **Scoring and writing** - matcher: 1 runs; writer: 1 runs; forms: 1 runs\n\n## Best new openings\n- 86/100 Machine learning intern at Saffron Grid, Dubai: https://example.com/jobs/saffron\n- 78/100 AI product intern at Majlis Health, Abu Dhabi: https://example.com/jobs/majlis\n- 74/100 Computer vision intern at Oryx Mobility, Dubai: https://example.com/jobs/oryx\n- 72/100 AI Agent Intern, Summer 2027 at Example Robotics, Dubai: https://example.com/jobs/1\n\n## Waiting for you\n- 0 replies to answer\n- 4 applications, 1 of them with a form the harness can fill in\n- 1 emails and 1 LinkedIn notes to approve\n\nEstimated AI use: $0.00. Dashboard: http://localhost:8080"
+  },
+  {
+   "name": "Last 7 days",
+   "text": "# Weekly review, 19 Dec to 26 Dec 2026\n\n## This week (the week before)\n- Matching jobs found: 4 (0)\n- Applications submitted: 2 (1)\n- Founder emails sent: 2 (0)\n- LinkedIn messages sent: 0 (0)\n- Founder replies: 1 (0)\n- Interviews: 1 (0)\n- Offers: 0 (0)\n- Minutes on the dashboard: 0 (0)\n\n## Overall\n- Founder reply rate: 50%, 1 of 2\n- Interviews: 1 of the 3 you want by 31 March 2027\n- Offers: 0\n\n## Where good matches came from\n- web search: 4\n\n## Change next week\n- Nothing stands out. Keep going."
+  }
+ ],
+ "settings": {
+  "limits": {
+   "daily_budget_usd": {
+    "value": 3.0,
+    "min": 0,
+    "max": 50
+   },
+   "min_score": {
+    "value": 65,
+    "min": 0,
+    "max": 100
+   },
+   "max_pending_per_type": {
+    "value": 25,
+    "min": 1,
+    "max": 100
+   },
+   "founder_emails_per_day": {
+    "value": 10,
+    "min": 0,
+    "max": 10
+   },
+   "follow_up_after_days": {
+    "value": 6,
+    "min": 3,
+    "max": 30
+   }
+  },
+  "feeds": [
+   {
+    "kind": "smartrecruiters",
+    "token": "DeliveryHero",
+    "fails": 0
+   },
+   {
+    "kind": "workable",
+    "token": "bayutdubizzle",
+    "fails": 0
+   },
+   {
+    "kind": "greenhouse",
+    "token": "binance",
+    "fails": 0
+   },
+   {
+    "kind": "greenhouse",
+    "token": "bybit",
+    "fails": 0
+   },
+   {
+    "kind": "lever",
+    "token": "capital",
+    "fails": 0
+   },
+   {
+    "kind": "greenhouse",
+    "token": "careem",
+    "fails": 0
+   },
+   {
+    "kind": "greenhouse",
+    "token": "cloudflare",
+    "fails": 0
+   },
+   {
+    "kind": "ashby",
+    "token": "cohere",
+    "fails": 0
+   },
+   {
+    "kind": "greenhouse",
+    "token": "coinbase",
+    "fails": 0
+   },
+   {
+    "kind": "greenhouse",
+    "token": "databricks",
+    "fails": 0
+   },
+   {
+    "kind": "greenhouse",
+    "token": "datadog",
+    "fails": 0
+   },
+   {
+    "kind": "greenhouse",
+    "token": "deliveroo",
+    "fails": 0
+   },
+   {
+    "kind": "greenhouse",
+    "token": "gitlab",
+    "fails": 0
+   },
+   {
+    "kind": "workday",
+    "token": "mastercard.wd1.myworkdayjobs.com/CorporateCareers",
+    "fails": 0
+   },
+   {
+    "kind": "greenhouse",
+    "token": "mongodb",
+    "fails": 0
+   },
+   {
+    "kind": "workday",
+    "token": "nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite",
+    "fails": 0
+   },
+   {
+    "kind": "greenhouse",
+    "token": "okx",
+    "fails": 0
+   },
+   {
+    "kind": "ashby",
+    "token": "openai",
+    "fails": 0
+   },
+   {
+    "kind": "greenhouse",
+    "token": "opswat",
+    "fails": 0
+   },
+   {
+    "kind": "greenhouse",
+    "token": "point72",
+    "fails": 0
+   },
+   {
+    "kind": "greenhouse",
+    "token": "quberesearchandtechnologies",
+    "fails": 0
+   },
+   {
+    "kind": "workday",
+    "token": "salesforce.wd12.myworkdayjobs.com/External_Career_Site",
+    "fails": 0
+   },
+   {
+    "kind": "greenhouse",
+    "token": "scaleai",
+    "fails": 0
+   },
+   {
+    "kind": "ashby",
+    "token": "snowflake",
+    "fails": 0
+   },
+   {
+    "kind": "greenhouse",
+    "token": "squarepointcapital",
+    "fails": 0
+   },
+   {
+    "kind": "greenhouse",
+    "token": "tamara",
+    "fails": 0
+   },
+   {
+    "kind": "greenhouse",
+    "token": "thunes",
+    "fails": 0
+   },
+   {
+    "kind": "workday",
+    "token": "visa.wd5.myworkdayjobs.com/Visa",
+    "fails": 0
+   },
+   {
+    "kind": "ashby",
+    "token": "ziina",
+    "fails": 0
+   }
+  ],
+  "facts": [
+   {
+    "ok": true,
+    "text": "Engineering undergraduate, graduating 2028"
+   },
+   {
+    "ok": true,
+    "text": "Available for an in-person internship from May to August 2027"
+   },
+   {
+    "ok": false,
+    "text": "Demo link: add your best 2-minute demo here"
+   }
+  ],
+  "search": {
+   "season": "June to August 2027",
+   "roles": [
+    "software engineering intern",
+    "data science intern",
+    "machine learning intern"
+   ],
+   "locations": [
+    "London",
+    "Manchester",
+    "United Kingdom",
+    "UK"
+   ]
+  }
+ },
+ "at": 1798294721.628017
+}

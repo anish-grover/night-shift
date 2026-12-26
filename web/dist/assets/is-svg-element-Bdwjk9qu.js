@@ -1,0 +1,1 @@
+import{Ft as e}from"./index-Cj84OhO9.js";function t(t){return e(t)&&`ownerSVGElement`in t}export{t};

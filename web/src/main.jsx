@@ -11,7 +11,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router'
 import { Toaster } from 'sonner'
-import { act, NAMES, plural, useAct, useData } from './data'
+import { act, DEMO, NAMES, plural, useAct, useData } from './data'
 import { AddJob } from './add-job'
 import Desk from './pages/desk'
 import { Jobs, People } from './pages/finds'
@@ -77,7 +77,7 @@ function Shell() {
       </header>
       <main id="main">
         {isError && <Empty title="The agents are not answering." text="In Terminal, run: run.py service on" label="Try again" onClick={refetch} />}
-        {live?.sample && <Note>Sample data. These people, companies and jobs are invented, and nothing here can send.</Note>}
+        {live?.sample && <Note>{DEMO ? <>Live demo with invented people and jobs. Nothing is sent, and changes last until you reload. <a className="link" href="https://github.com/anish-grover/night-shift#install">Get your own copy</a></> : 'Sample data. These people, companies and jobs are invented, and nothing here can send.'}</Note>}
         {!isError && <motion.div key={pathname} className="page" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .4, ease: EASE }}><Suspense fallback={<Wait />}><Routes>
           <Route path="/today" element={<Today add={() => setAdding(true)} />} /><Route path="/desk" element={<Desk />} /><Route path="/jobs" element={<Jobs add={() => setAdding(true)} />} /><Route path="/people" element={<People />} />
           <Route path="/tracker" element={<Tracker />} /><Route path="/agents" element={<Agents />} /><Route path="/reports" element={<Reports />} /><Route path="/settings" element={<Settings />} />
@@ -94,5 +94,5 @@ function Shell() {
 
 createRoot(document.getElementById('root')).render(
   <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: 1, staleTime: 1000 } } })}>
-    <MotionConfig reducedMotion="user"><BrowserRouter><Routes><Route path="/" element={<Navigate replace to="/night" />} /><Route path="/night" element={<Suspense fallback={null}><Story /></Suspense>} /><Route path="*" element={<Shell />} /></Routes></BrowserRouter></MotionConfig>
+    <MotionConfig reducedMotion="user"><BrowserRouter basename={import.meta.env.BASE_URL}><Routes><Route path="/" element={<Navigate replace to="/night" />} /><Route path="/night" element={<Suspense fallback={null}><Story /></Suspense>} /><Route path="*" element={<Shell />} /></Routes></BrowserRouter></MotionConfig>
   </QueryClientProvider>)

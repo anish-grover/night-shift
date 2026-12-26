@@ -8,6 +8,7 @@ resume.yaml
 profile.yaml
 config.yaml
 web/node_modules/
+web/dist-demo/
 .pytest_cache/
 .DS_Store
 # old design preview

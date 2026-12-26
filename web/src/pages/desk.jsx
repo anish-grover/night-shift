@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { toast } from 'sonner'
-import { ago, KINDS, plural, safe, split, useAct, useData } from '../data'
+import { ago, KINDS, plural, resumeUrl, safe, split, useAct, useData } from '../data'
 import { cx, EASE, Empty, Fit, Item, Live, Match, Menu, Modal, Score, Tabs, Tag, Wait } from '../ui'
 
 const EMAIL = ['founder', 'followup', 'reply']
@@ -100,8 +100,8 @@ function Letter({ q, how, drafts, leave, back, ref }) {
           {q.kind !== 'linkedin' && <Menu trigger={<button className="icon" aria-label="More"><Ellipsis size={19} /></button>}><Item onSelect={copy}><Copy size={17} /> Copy text</Item>{canFill && safe(q.link) && <Item asChild><a href={q.link} target="_blank" rel="noopener noreferrer"><ExternalLink size={17} /> Open their page</a></Item>}</Menu>}
         </div>
       </footer>
-      <Modal open={pdf} close={() => setPdf(false)} title="Tailored resume" side wide><p><a className="link" href={`/resume?id=${q.id}`} target="_blank" rel="noopener noreferrer">Open in a new tab to download <ExternalLink size={15} /></a></p>
-        <iframe title="Tailored resume" src={`/resume?id=${q.id}`} onLoad={e => { const box = e.target.closest('[role=dialog]'); setTimeout(() => document.activeElement?.tagName === 'IFRAME' && box?.querySelector('a')?.focus(), 400) }} /></Modal>
+      <Modal open={pdf} close={() => setPdf(false)} title="Tailored resume" side wide><p><a className="link" href={resumeUrl(q.id)} target="_blank" rel="noopener noreferrer">Open in a new tab to download <ExternalLink size={15} /></a></p>
+        <iframe title="Tailored resume" src={resumeUrl(q.id)} onLoad={e => { const box = e.target.closest('[role=dialog]'); setTimeout(() => document.activeElement?.tagName === 'IFRAME' && box?.querySelector('a')?.focus(), 400) }} /></Modal>
     </motion.article>
   )
 }

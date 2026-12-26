@@ -2,14 +2,21 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 
+/** True only in the online demo, which has no server behind it. */
+export const DEMO = import.meta.env.MODE === 'demo'
+const sample = DEMO ? import('./sample.js') : null
+export const resumeUrl = id => DEMO ? `${import.meta.env.BASE_URL}resumes/resume-${id}.pdf` : `/resume?id=${id}`
+
 let token
 async function get(path) {
+  if (DEMO) return (await sample).read(path)
   const r = await fetch(`/api/${path}`)
   if (!r.ok) throw new Error((await r.json().catch(() => ({}))).message || 'The harness is not answering.')
   return r.json()
 }
 
 export async function act(body) {
+  if (DEMO) return (await sample).change(body)
   token ??= (await get('session')).token
   const send = () => fetch('/api/do', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Token': token }, body: JSON.stringify(body) })
   let r = await send()

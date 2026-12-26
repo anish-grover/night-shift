@@ -1,1 +1,0 @@
-import{Ft as e}from"./index-D6Q_ksLL.js";function t(t){return e(t)&&`ownerSVGElement`in t}export{t};

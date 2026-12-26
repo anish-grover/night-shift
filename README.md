@@ -9,6 +9,8 @@ Nothing is sent or submitted without you.
 
 ![MIT licence](https://img.shields.io/badge/licence-MIT-2f6bff?style=flat-square) ![Python 3.12 or newer](https://img.shields.io/badge/python-3.12%2B-12161f?style=flat-square) ![Runs on macOS](https://img.shields.io/badge/runs%20on-macOS-12161f?style=flat-square) ![Uses Claude](https://img.shields.io/badge/uses-Claude-12161f?style=flat-square)
 
+**[Open the live demo](https://anish-grover.github.io/night-shift/)**
+
 [Try it](#try-it-in-two-minutes) · [Install](#install) · [Make it yours](#make-it-yours) · [Screens](#screens) · [How it works](#how-it-works) · [Problems](#when-something-goes-wrong) · [Licences](#licences)
 
 <img src="docs/hero.jpg" alt="Night Shift on a laptop, showing the best four drafts of the day, and on a phone, showing one cover note" width="100%">
@@ -23,7 +25,7 @@ Nothing is sent or submitted without you.
 
 <img src="docs/tour.webp" alt="A short recording: the start page scrolls through one night, from finding jobs to good morning, then three drafts are opened on the Desk page" width="100%">
 
-This is the real app, running on invented jobs and people. [Open it yourself in two minutes.](#try-it-in-two-minutes)
+This is the real app, running on invented jobs and people. [Click through it in your browser.](https://anish-grover.github.io/night-shift/)
 
 ## What you get
 
@@ -50,7 +52,7 @@ It looks for internships, placements and trainee roles, in any country and field
 
 ## Try it in two minutes
 
-This opens the app with invented jobs and people. It needs no Claude, Gmail or resume.
+The [live demo](https://anish-grover.github.io/night-shift/) needs nothing at all. To run the same thing on your computer, with invented jobs and people and no Claude, Gmail or resume:
 
 ```sh
 git clone https://github.com/anish-grover/night-shift.git
@@ -342,6 +344,7 @@ harness/resume.py    tailored PDFs and the match score
 harness/begin.py     first questions and resume import
 web/src/             the React app
 web/dist/            its built copy, which is what you see
+web/demo/            invented data for the online demo
 tests/               no network, no Claude, about 10 seconds
 ```
 
@@ -349,6 +352,8 @@ tests/               no network, no Claude, about 10 seconds
 .venv/bin/python -m pip install pytest && .venv/bin/python -m pytest
 cd web && npm ci && npm run build      # after changing the web app
 ```
+
+The online demo is published by `.github/workflows/demo.yml` whenever `web/` changes. After changing the sample data, run `.venv/bin/python web/demo.py`. In a fork, change `/night-shift/` in `web/vite.config.js` to your repository's name.
 
 Suggestions and pull requests are welcome. Please add a test for a change in behaviour, and keep the rule that a person approves everything that is sent.
 
