@@ -1,1 +1,0 @@
-import{Ft as e}from"./index-CpJlb227.js";function t(t){return e(t)&&`ownerSVGElement`in t}export{t};

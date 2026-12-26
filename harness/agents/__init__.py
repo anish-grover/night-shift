@@ -7,7 +7,7 @@ AGENTS = {
     "webscout": (find.webscout, "Searches the web across job platforms"),
     "boards": (find.boards, "Reads job alerts from Internshala, LinkedIn, Indeed and others"),
     "linkedin": (people.linkedin, "Finds recruiters and hiring managers for you to message"),
-    "founders": (people.founders, "Finds UAE startup founders and business emails"),
+    "founders": (people.founders, "Finds startup founders and their published business emails"),
     "contacts": (people.contacts, "Finds emails that founders' companies publish on their own sites"),
     "matcher": (work.matcher, "Scores every job against your profile"),
     "writer": (work.writer, "Drafts applications, LinkedIn notes and emails"),

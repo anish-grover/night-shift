@@ -175,8 +175,8 @@ function Crew() {
   )
 }
 
-const SETUP = ['python3 -m venv .venv && .venv/bin/pip install -r requirements.txt', 'cp profile.example.yaml profile.yaml && cp resume.example.yaml resume.yaml', '.venv/bin/python run.py setup', '.venv/bin/python run.py service on']
-const SAID = ['Install it', 'Add your own facts and resume', 'Connect your email and Claude', 'Start the night']
+const SETUP = ['./install.sh', '.venv/bin/python run.py import ~/Documents/resume.pdf', '.venv/bin/python run.py setup', '.venv/bin/python run.py service on']
+const SAID = ['Install it and answer a few questions', 'Turn your resume into data', 'Connect your Gmail', 'Start the night']
 function Run() {
   const [done, set] = useState(-1)
   const copy = async i => { try { await navigator.clipboard.writeText(SETUP[i]); set(i); setTimeout(() => set(-1), 1600) } catch { /* the text can still be selected */ } }

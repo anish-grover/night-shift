@@ -3,14 +3,16 @@ from types import SimpleNamespace as NS
 
 import pytest, requests, yaml
 
-from harness import resume, supervisor
+from harness import begin, resume, supervisor
 from harness.actions import act, outcome
 from harness.agents import AGENTS, brief, find, forms, people, work
 from harness.core import DB, LLM, ROOT, Ctx, Skip, Web, own, parse_json, url_key
 from harness.dashboard import READS, Api, serve
 from harness.mail import Mail, NotSent
 
-CFG = yaml.safe_load((ROOT / "config.yaml").read_text())
+CFG = yaml.safe_load((ROOT / "config.example.yaml").read_text())
+CFG["search"].update(locations=["Dubai", "Abu Dhabi", "United Arab Emirates", "UAE"], country="United Arab Emirates", country_code="AE", season="May to August 2027",
+                     founder_themes=["AI agents and automation", "health technology"])
 PROFILE = yaml.safe_load((ROOT / "profile.example.yaml").read_text())
 
 
@@ -584,7 +586,7 @@ def test_edited_settings_load_without_a_restart_and_a_typo_is_ignored(tmp_path, 
         ctx.edited = [0]
         (tmp_path / "config.yaml").write_text(text)
         ctx.refresh()
-    edit((ROOT / "config.yaml").read_text().replace("min_score: 65", "min_score: 71"))
+    edit((ROOT / "config.example.yaml").read_text().replace("min_score: 65", "min_score: 71"))
     assert ctx.cfg["limits"]["min_score"] == ctx.llm.cfg["limits"]["min_score"] == 71
     edit("limits: [broken")
     assert ctx.cfg["limits"]["min_score"] == 71
@@ -652,3 +654,54 @@ def test_only_a_published_company_address_is_used_and_others_move_to_linkedin(ma
     assert a["recipient"] == "hello@good.ae" and a["status"] == "pending" and people.NO_EMAIL not in a["error"] and "good.ae/contact-us" in a["error"]
     assert b["status"] == "rejected" and ctx.db.one("SELECT kind, status FROM people WHERE id=2")["kind"] == "recruiter"
     assert ctx.mail.sent == []
+
+
+# --- making it yours
+
+ANSWERS = {"name": "Mina Köhler", "study": "a master's student graduating in 2027", "country": "Germany", "code": "de", "cities": "Berlin, Munich", "zone": "Europe/Berlin",
+           "roles": "product design intern, UX research intern", "remote": "no", "season": "March to August 2027", "home_city": "Kiel: north"}
+
+
+def answer(text):
+    key = next(k for k, q, *_ in begin.QUESTIONS if text.startswith(q))
+    return ANSWERS.get(key, "")
+
+
+def test_first_run_writes_settings_for_another_country_and_keeps_existing_files(tmp_path, monkeypatch):
+    monkeypatch.setattr("harness.core.ROOT", tmp_path)
+    (tmp_path / "config.example.yaml").write_text((ROOT / "config.example.yaml").read_text())
+    begin.new(answer)
+    text = (tmp_path / "config.yaml").read_text()
+    s, p = yaml.safe_load(text)["search"], yaml.safe_load((tmp_path / "profile.yaml").read_text())
+    assert s["locations"] == ["Berlin", "Munich", "Germany"] and s["country_code"] == "DE" and s["allow_remote"] is False and s["timezone"] == "Europe/Berlin"
+    assert "design" in s["title_words"] and "intern" not in s["title_words"] and "# where web searches" in text
+    assert "Kingdom" not in text and "London" not in text and set(yaml.safe_load(text)) == set(CFG)
+    assert p["name"] == "Mina Köhler" and p["form"]["city"] == "Kiel: north" and (tmp_path / "profile.yaml").stat().st_mode & 0o077 == 0
+    begin.new(lambda q: pytest.fail("asked again"))
+    assert (tmp_path / "config.yaml").read_text() == text
+
+
+def test_searches_follow_the_country_in_settings(make):
+    ctx = make({"people": []}, {"people": []}, {"jobs": []})
+    ctx.cfg["search"].update(country="Germany", country_code="DE", city="Berlin", timezone="Europe/Berlin", founder_places="Berlin or Munich", locations=["Berlin"], candidate="a master's student")
+    people.linkedin(ctx); people.founders(ctx); find.webscout(ctx)
+    calls = ctx.llm.client.calls
+    sent = " ".join(c["messages"][0]["content"] for c in calls)
+    assert "in Germany" in sent and "Berlin or Munich" in sent and "a master's student" in sent and "Emirates" not in sent and "Dubai" not in sent
+    assert calls[0]["tools"][0]["user_location"]["country"] == "DE"
+    asked = []
+    list(find.read_feed(NS(json=lambda m, url, **k: asked.append(url) or {"content": []}), "smartrecruiters", "B", "Germany", "DE"))
+    assert "country=de&" in asked[0]
+
+
+def test_resume_import_keeps_the_shape_and_points_out_new_words(make, tmp_path, monkeypatch, capsys):
+    pdf = resume.render(yaml.safe_load((ROOT / "resume.example.yaml").read_text()), tmp_path / "cv.pdf")
+    monkeypatch.setattr("harness.core.ROOT", tmp_path)
+    (tmp_path / "resume.example.yaml").write_text((ROOT / "resume.example.yaml").read_text())
+    ctx = make({"name": "ALEX EXAMPLE", "headline": ["Software Engineer"], "skills": {"Languages": ["Python"]}, "experience": [{"left": "Astronaut | Moonbase", "bullets": None}], "projects": "odd"})
+    begin.read_resume(ctx, pdf)
+    made = yaml.safe_load((tmp_path / "resume.yaml").read_text())
+    assert made["projects"] == [] and made["experience"][0]["bullets"] == [] and "Moonbase" in capsys.readouterr().out
+    assert resume.build(made, {"required": ["Python"], "preferred": []}, tmp_path / "out.pdf")["resume"] and (tmp_path / "resume" / "Resume.pdf").exists()
+    with pytest.raises(SystemExit):
+        begin.read_resume(ctx, pdf)

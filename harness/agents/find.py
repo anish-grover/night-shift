@@ -13,7 +13,7 @@ def in_area(ctx, location):
     return any(f" {norm(x)} " in loc for x in s["locations"]) or (s["allow_remote"] and " remote " in loc)
 
 
-def read_feed(web, kind, token):
+def read_feed(web, kind, token, country="", code=""):
     """Yield (title, url, location, description) from a public job feed."""
     if kind == "greenhouse":
         for j in web.json("GET", f"https://boards-api.greenhouse.io/v1/boards/{token}/jobs?content=true")["jobs"]:
@@ -30,14 +30,14 @@ def read_feed(web, kind, token):
             where = ", ".join(x for x in (j.get("city"), j.get("country"), "Remote" if j.get("telecommuting") else "") if x)
             yield j["title"], j["url"], where, strip(j.get("description"))
     elif kind == "smartrecruiters":
-        for j in web.json("GET", f"https://api.smartrecruiters.com/v1/companies/{token}/postings?country=ae&limit=100")["content"]:
-            yield j["name"], f"https://jobs.smartrecruiters.com/{token}/{j['id']}", f"{(j.get('location') or {}).get('city', '')}, United Arab Emirates", ""
+        for j in web.json("GET", f"https://api.smartrecruiters.com/v1/companies/{token}/postings?country={code.lower()}&limit=100")["content"]:
+            yield j["name"], f"https://jobs.smartrecruiters.com/{token}/{j['id']}", f"{(j.get('location') or {}).get('city', '')}, {country}", ""
 
     elif kind == "workday":             # token is host/site
         host, site = token.split("/")
         base = f"https://{host}/wday/cxs/{host.split('.')[0]}/{site}"
         for start in (0, 20, 40):
-            found = web.json("POST", f"{base}/jobs", json={"appliedFacets": {}, "limit": 20, "offset": start, "searchText": "intern United Arab Emirates"})["jobPostings"]
+            found = web.json("POST", f"{base}/jobs", json={"appliedFacets": {}, "limit": 20, "offset": start, "searchText": f"intern {country}"})["jobPostings"]
             for j in found:
                 path = j.get("externalPath") or ""
                 if not path.startswith("/job/"):
@@ -104,7 +104,7 @@ def checker(ctx):
 
 
 def careers(ctx):
-    found, errors = 0, 0
+    s, found, errors = ctx.cfg["search"], 0, 0
     feeds = ctx.db.q("SELECT * FROM feeds WHERE fails<5")
     for f in feeds:
         if f["kind"] == "workday":          # these sites limit automated reading, so ask every 3 hours
@@ -115,7 +115,7 @@ def careers(ctx):
         ctx.say(f"Reading jobs at {f['token'].split('.')[0]}")
         try:
             listed = set()
-            for title, url, loc, text in read_feed(ctx.web, f["kind"], f["token"]):
+            for title, url, loc, text in read_feed(ctx.web, f["kind"], f["token"], s["country"], s["country_code"]):
                 listed.add(url_key(url))
                 if INTERN.search(title) and in_area(ctx, loc):
                     found += ctx.db.add_job(title, url, f["token"].split(".")[0], loc, text or "", f["kind"])
@@ -153,7 +153,7 @@ def webscout(ctx):
     where = ctx.db.rotate("webscout", s["web_sources"])
     ctx.say(f"Searching the web: {where}")
     answer = ctx.llm.ask(f"""Find internships that are open now for {s['season']} in {', '.join(s['locations'])}.
-Look at: {where}. Roles: {', '.join(s['roles'])}. The candidate is an undergraduate graduating in 2028.
+Look at: {where}. Roles: {', '.join(s['roles'])}. The candidate is {s['candidate']}.
 Only list postings you actually saw in search results, with their real link: the page for that one job, on the employer's own site where possible. Leave out closed, senior and full-time roles,
 and anything that asks applicants for money. An empty list is a good answer. Return {JOB_SHAPE}""", searches=6)
     return save(ctx, answer, "web search")

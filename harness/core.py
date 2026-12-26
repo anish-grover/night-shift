@@ -265,8 +265,9 @@ class LLM:
             return self._claude_code(prompt, model, searches)
         kw = {}
         if searches:
+            s = self.cfg["search"]
             kw["tools"] = [{"type": "web_search_20260318", "name": "web_search", "max_uses": searches,
-                            "user_location": {"type": "approximate", "city": "Dubai", "country": "AE", "timezone": "Asia/Dubai"}}]
+                            "user_location": {"type": "approximate", "city": s["city"], "country": s["country_code"], "timezone": s["timezone"]}}]
         messages = [{"role": "user", "content": prompt}]
         text = ""
         with self.slots:
@@ -358,7 +359,7 @@ class Ctx:
     @classmethod
     def load(cls, db_path=ROOT / "data" / "harness.db"):
         load_env()
-        cfg = yaml.safe_load((ROOT / "config.yaml").read_text())
+        cfg = yaml.safe_load(own("config.yaml").read_text())
         ctx = cls(cfg, yaml.safe_load(own("profile.yaml").read_text()), DB(db_path))
         ctx.edited = ctx._edited()
         ctx._feeds()
@@ -402,7 +403,7 @@ class Ctx:
         now = self._edited()
         try:
             cfg, profile, res = (yaml.safe_load(own(f).read_text()) for f in self.FILES)
-            cfg["limits"], cfg["agents"], cfg["feeds"], profile["facts"], res["skills"]
+            cfg["search"]["country"], cfg["limits"], cfg["agents"], cfg["feeds"], profile["facts"], res["skills"]
         except (yaml.YAMLError, KeyError, TypeError) as e:
             return print("Settings not reloaded, the old ones stay in use:", str(e)[:200], flush=True)
         self.cfg, self.profile, self.resume, self.llm.cfg, self.edited = cfg, profile, res, cfg, now

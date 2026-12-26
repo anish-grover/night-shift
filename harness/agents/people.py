@@ -27,10 +27,11 @@ def search(ctx, kind, prompt):
 
 
 def linkedin(ctx):
-    # Companies with a good open job come first, then general UAE recruiters.
+    # Companies with a good open job come first, then recruiters in your country.
     row = ctx.db.one("""SELECT company FROM jobs j WHERE score>=? AND company<>'' AND NOT EXISTS
         (SELECT 1 FROM seen WHERE key='people:'||lower(j.company)) ORDER BY score DESC LIMIT 1""", ctx.cfg["limits"]["min_score"])
-    target = f"at {row['company']} in the UAE" if row else "at UAE technology and AI companies that hire interns"
+    s = ctx.cfg["search"]
+    target = f"at {row['company']} in {s['country']}" if row else f"at {s['recruiters_at']} in {s['country']} that hire interns"
     n = search(ctx, "recruiter", f"Find up to 5 recruiters, early-careers leads or engineering and AI managers {target} whom a student could message about an internship. {RULE} Return {SHAPE}")
     if row:
         ctx.db.run("INSERT OR IGNORE INTO seen VALUES('people:'||lower(?))", row["company"])
@@ -38,9 +39,9 @@ def linkedin(ctx):
 
 
 def founders(ctx):
-    theme = ctx.db.rotate("founders", ["AI agents and automation", "health technology", "fintech", "property technology",
-                                       "logistics and mobility", "education technology", "robotics and hardware", "Hub71 companies", "DIFC and in5 companies"])
-    return search(ctx, "founder", f"Find up to 5 founders or CTOs of startups based in Dubai or Abu Dhabi working on {theme} that recently launched, raised or are hiring. Look for a contact email published on the company's own site. {RULE} Return {SHAPE}")
+    s = ctx.cfg["search"]
+    theme = ctx.db.rotate("founders", s["founder_themes"])
+    return search(ctx, "founder", f"Find up to 5 founders or CTOs of startups based in {s['founder_places']} working on {theme} that recently launched, raised or are hiring. Look for a contact email published on the company's own site. {RULE} Return {SHAPE}")
 
 
 ADDRESS = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")

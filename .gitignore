@@ -6,6 +6,7 @@ __pycache__/
 resume/
 resume.yaml
 profile.yaml
+config.yaml
 web/node_modules/
 .pytest_cache/
 .DS_Store

@@ -1,22 +1,31 @@
-# Everything you are likely to change lives here.
+# Made by ./install.sh, or copy this file to config.yaml. Everything you are likely to change lives here.
 search:
-  season: "May to August 2027"
-  roles: [AI intern, machine learning intern, agentic AI intern, LLM engineer intern, software engineering intern, data science intern, embedded systems intern]
-  locations: [Dubai, Abu Dhabi, Sharjah, United Arab Emirates, UAE]
+  season: "June to August 2027"
+  roles: [software engineering intern, data science intern, machine learning intern]
+  locations: [London, Manchester, United Kingdom, UK]   # a job is kept if its location contains one of these
   allow_remote: true
+  country: United Kingdom
+  country_code: GB          # two letters, ISO 3166
+  city: London              # where web searches are made from
+  timezone: Europe/London
+  candidate: an undergraduate graduating in 2028
+  recruiters_at: technology companies
+  founder_places: London or Manchester
+  founder_themes: [AI and automation, health technology, fintech, climate, logistics and mobility, education technology, robotics and hardware]
+  # Words in a job title that suggest a fit, for the free first pass. Lower case, one word each.
+  title_words: [ai, ml, machine, learning, llm, software, data, engineer, engineering, research, python]
+  goal: {interviews: 3, by: 31 March 2027}
   # Web Scout works through these in turn, one per run.
   web_sources:
-    - UAE company career pages (Careem, Talabat, G42, Ziina, Tabby, Property Finder, AWS, Revolut, ByteDance)
-    - universities and labs in the UAE (MBZUAI, TII, NYU Abu Dhabi, Khalifa University)
-    - Oliv and other UAE student internship platforms
-    - Bayt, Naukrigulf, GulfTalent and foundit Gulf
-    - Internshala, Unstop and other Indian platforms with roles based in the UAE
-    - Wellfound, Hub71, DIFC and in5 startup job pages
-    - Indeed UAE and Glassdoor listings for Dubai and Abu Dhabi
-    - AIESEC and IAESTE technical placements in the UAE
+    - company career pages in United Kingdom
+    - universities and research labs in United Kingdom
+    - student internship platforms that cover United Kingdom
+    - the biggest general job boards in United Kingdom
+    - startup job pages and Wellfound listings in United Kingdom
+    - Indeed and Glassdoor listings in United Kingdom
 
-# Company job feeds read directly, with no AI cost. New ones are added
-# automatically when any agent finds a link on one of these systems.
+# A starting list of company job feeds, read directly with no AI cost. Swap in companies you
+# like. New ones are added automatically when any agent finds a link on one of these systems.
 feeds:
   - {kind: greenhouse, token: careem}
   - {kind: greenhouse, token: cloudflare}
@@ -28,7 +37,7 @@ feeds:
   - {kind: ashby, token: ziina}
   - {kind: ashby, token: cohere}
   - {kind: ashby, token: openai}
-  - {kind: greenhouse, token: quberesearchandtechnologies}   # added 26 Dec 2026: each lists UAE roles
+  - {kind: greenhouse, token: quberesearchandtechnologies}
   - {kind: greenhouse, token: tamara}
   - {kind: greenhouse, token: squarepointcapital}
   - {kind: greenhouse, token: point72}

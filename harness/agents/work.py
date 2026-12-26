@@ -19,7 +19,7 @@ def rule_score(ctx, j):
     if j["location"] and not in_area(ctx, j["location"]):
         return 0, "Outside your locations"
     words = set(norm(j["title"]).split())
-    hits = words & {"ai", "ml", "machine", "learning", "llm", "agent", "agentic", "software", "data", "embedded", "engineer", "engineering", "research", "python"}
+    hits = words & set(ctx.cfg["search"]["title_words"])
     return min(80, 40 + 15 * len(hits)), "Keyword match only"
 
 

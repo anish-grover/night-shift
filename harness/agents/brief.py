@@ -102,8 +102,9 @@ def review(ctx, end):
     sent = db.one("SELECT COUNT(*) n FROM queue WHERE kind='founder' AND status='sent' AND acted<?", until)["n"]
     got = {r["kind"]: r["n"] for r in db.q("SELECT kind, COUNT(*) n FROM outcomes WHERE at<? GROUP BY kind", until)}
     replies, talks = got.get("reply", 0), got.get("interview", 0)
+    goal = ctx.cfg["search"]["goal"]
     out += ["", "## Overall", f"- Founder reply rate: {f'{replies / sent:.0%}, {replies} of {sent}' if sent else 'no emails sent yet'}",
-            f"- Interviews: {talks} of the 3 you want by 31 March 2027", f"- Offers: {got.get('offer', 0)}"]
+            f"- Interviews: {talks} of the {goal['interviews']} you want by {goal['by']}", f"- Offers: {got.get('offer', 0)}"]
 
     src = db.q("SELECT source, COUNT(*) n FROM jobs WHERE found>=? AND found<? AND score>=? GROUP BY source ORDER BY n DESC LIMIT 5",
                (end - week).timestamp(), until, ctx.cfg["limits"]["min_score"])

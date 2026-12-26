@@ -1,5 +1,7 @@
 """python run.py            start all agents and the dashboard
 python run.py service on      keep it running in the background (also: off, restart, status)
+python run.py new        answer a few questions and make your own settings files
+python run.py import PDF turn your resume PDF into resume.yaml, using Claude once
 python run.py setup      connect Gmail
 python run.py gmail      connect Gmail with a Mac pop-up
 python run.py check      check your setup
@@ -15,7 +17,7 @@ import yaml
 
 from harness.agents import AGENTS
 from harness.agents.brief import compose, morning, review
-from harness import resume
+from harness import begin, resume
 from harness.core import ROOT, Ctx, load_env
 from harness.dashboard import serve
 from harness.supervisor import run_once, start
@@ -61,9 +63,13 @@ def service(action):
     print("Service is on. Dashboard: http://localhost:8080")
 
 
+KEYS = ("ANTHROPIC_API_KEY", "GMAIL_ADDRESS", "GMAIL_APP_PASSWORD")
+
+
 def setup():
     """Ask for the keys on this computer and save them to .env, readable only by you."""
     load_env()
+    keep = [x for x in (ROOT / ".env").read_text().splitlines() if x.split("=")[0] not in KEYS] if (ROOT / ".env").exists() else []
     print("Press Enter to keep or skip a value. Never type your normal Gmail password.\n"
           "Make an app password at https://myaccount.google.com/apppasswords (needs 2-step verification).")
     vals = {"ANTHROPIC_API_KEY": os.environ.get("ANTHROPIC_API_KEY", "")}
@@ -72,7 +78,7 @@ def setup():
         os.environ[key] = vals[key]
     path = ROOT / ".env"
     with open(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f:
-        f.write("".join(f"{k}={v}\n" for k, v in vals.items()))
+        f.write("".join(f"{x}\n" for x in keep) + "".join(f"{k}={v}\n" for k, v in vals.items()))
     path.chmod(0o600)
     ctx = Ctx.load()
     print(f"Saved. Resumes remade: {resume.rebuild(ctx)}. Checking:")
@@ -146,8 +152,16 @@ def main():
         return setup()
     if cmd == "gmail":
         return gmail()
-    if cmd != "demo" and not all((ROOT / f).exists() for f in ("profile.yaml", "resume.yaml")):
-        return print("First copy profile.example.yaml to profile.yaml and resume.example.yaml to resume.yaml, and make them yours.")
+    if cmd == "new":
+        return begin.new()
+    if cmd == "import":
+        if len(sys.argv) != 3:
+            sys.exit("Give the path of your resume: python run.py import ~/Documents/resume.pdf")
+        return begin.read_resume(Ctx.load(), sys.argv[2])
+    if cmd != "demo":
+        lacking = [f for f in ("config.yaml", "profile.yaml", "resume.yaml") if not (ROOT / f).exists()]
+        if lacking:
+            sys.exit(f"Still to make: {', '.join(lacking)}.\n  python run.py new                 makes config.yaml and profile.yaml\n  python run.py import resume.pdf   makes resume.yaml from your PDF")
     if cmd == "service":
         return service(sys.argv[2] if len(sys.argv) > 2 else "status")
     if cmd == "demo":

@@ -3,7 +3,7 @@ services:
     build: .
     env_file: .env
     environment:
-      TZ: Asia/Kolkata   # your local time, for the morning list and briefs
+      TZ: ${TZ:-UTC}   # set TZ in .env, for example TZ=Europe/London. Your local time, for the morning list and briefs
     restart: unless-stopped
     ports: ["127.0.0.1:8080:8080"]   # this machine only, never the public internet
     volumes:

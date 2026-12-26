@@ -5,6 +5,8 @@ set -eu
 [ $# -eq 1 ] || { echo "Usage: ./deploy.sh you@your-server"; exit 1; }
 cd "$(dirname "$0")"
 grep -q '^ANTHROPIC_API_KEY=.' .env 2>/dev/null || { echo "Add ANTHROPIC_API_KEY to .env first: a server cannot use your Claude Code login."; exit 1; }
+for f in config.yaml profile.yaml resume.yaml; do [ -f "$f" ] || { echo "Make $f first: see Install in the README."; exit 1; }; done
+grep -q '^TZ=.' .env || echo "Tip: add a line like TZ=Europe/London to .env, or the server uses UTC for your briefs."
 ssh "$1" 'docker compose version >/dev/null && mkdir -p night-shift/data && chmod 700 night-shift'
 rsync -az --exclude .venv --exclude node_modules --exclude data --exclude __pycache__ --exclude .pytest_cache ./ "$1:night-shift/"
 if ssh "$1" 'test ! -e night-shift/data/harness.db'; then
