@@ -203,66 +203,76 @@ It is one Python program with a SQLite database and a React web app. There is no
 
 ## Screens
 
-All screenshots show invented data. The wireframes beside them show the plan of each page.
+All screenshots show invented data. The wireframe on the left shows the plan of each page. Click any picture to enlarge it.
 
 ### Start
 
 What happens in one night, told as you scroll.
 
-| Wireframe | App |
-| --- | --- |
-| ![Wireframe of the start page](docs/wireframes/start.svg) | ![The start page](docs/start.jpg) |
+<a href="docs/wireframes/start.svg"><img src="docs/wireframes/start.svg" alt="Wireframe of the start page" width="49%"></a>
+<a href="docs/start.jpg"><img src="docs/start.jpg" alt="The start page" width="49%"></a>
 
-1. The idea in one line. 2. What each agent does through the night. 3. Sections that move as you scroll. 4. Straight to the app.
+1. The idea in one line.
+2. What each agent does through the night.
+3. Sections that move as you scroll.
+4. Straight to the app.
 
 ### Today
 
-| Wireframe | App |
-| --- | --- |
-| ![Wireframe of the Today page](docs/wireframes/today.svg) | ![The Today page](docs/today.jpg) |
+<a href="docs/wireframes/today.svg"><img src="docs/wireframes/today.svg" alt="Wireframe of the Today page" width="49%"></a>
+<a href="docs/today.jpg"><img src="docs/today.jpg" alt="The Today page" width="49%"></a>
 
-1. What is waiting. 2. Your best four drafts. 3. Agent activity over 24 hours. 4. Claude use against your limit. 5. The four steps, each a link.
+1. What is waiting.
+2. Your best four drafts.
+3. Agent activity over 24 hours.
+4. Claude use against your limit.
+5. The four steps, each a link.
 
 ### Desk
 
 Where you read and send. This is the page you will use most.
 
-| Wireframe | App |
-| --- | --- |
-| ![Wireframe of the Desk page](docs/wireframes/desk.svg) | ![The Desk page](docs/desk.jpg) |
+<a href="docs/wireframes/desk.svg"><img src="docs/wireframes/desk.svg" alt="Wireframe of the Desk page" width="49%"></a>
+<a href="docs/desk.jpg"><img src="docs/desk.jpg" alt="The Desk page" width="49%"></a>
 
-1. Everything waiting for you. 2. The draft, which you can edit. 3. Send, submit or skip. 4. What they asked for, and the line of your resume that answers it.
+1. Everything waiting for you.
+2. The draft, which you can edit.
+3. Send, submit or skip.
+4. What they asked for, and the line of your resume that answers it.
 
 ### Jobs
 
-| Wireframe | App |
-| --- | --- |
-| ![Wireframe of the Jobs page](docs/wireframes/jobs.svg) | ![The Jobs page](docs/jobs.jpg) |
+<a href="docs/wireframes/jobs.svg"><img src="docs/wireframes/jobs.svg" alt="Wireframe of the Jobs page" width="49%"></a>
+<a href="docs/jobs.jpg"><img src="docs/jobs.jpg" alt="The Jobs page" width="49%"></a>
 
-1. Search and filter. 2. Every job, best fit first. 3. Why it fits and what the post says. 4. Paste a link to have a job scored and drafted.
+1. Search and filter.
+2. Every job, best fit first.
+3. Why it fits and what the post says.
+4. Paste a link to have a job scored and drafted.
 
 ### Tracker
 
-| Wireframe | App |
-| --- | --- |
-| ![Wireframe of the Tracker page](docs/wireframes/tracker.svg) | ![The Tracker page](docs/tracker.jpg) |
+<a href="docs/wireframes/tracker.svg"><img src="docs/wireframes/tracker.svg" alt="Wireframe of the Tracker page" width="49%"></a>
+<a href="docs/tracker.jpg"><img src="docs/tracker.jpg" alt="The Tracker page" width="49%"></a>
 
-1. One column for each stage. 2. Drag a card when a company answers.
+1. One column for each stage.
+2. Drag a card when a company answers.
 
 ### People, Agents, Reports and Settings
 
-| | |
-| --- | --- |
-| ![The People page](docs/people.jpg) | ![The Agents page](docs/agents.jpg) |
-| ![The Reports page](docs/reports.jpg) | ![The Settings page](docs/settings.jpg) |
+<a href="docs/people.jpg"><img src="docs/people.jpg" alt="The People page" width="49%"></a>
+<a href="docs/agents.jpg"><img src="docs/agents.jpg" alt="The Agents page" width="49%"></a>
+<a href="docs/reports.jpg"><img src="docs/reports.jpg" alt="The Reports page" width="49%"></a>
+<a href="docs/settings.jpg"><img src="docs/settings.jpg" alt="The Settings page" width="49%"></a>
 
 ### On a phone-sized screen
 
-| Wireframe | App |
-| --- | --- |
-| ![Wireframe of the phone layout](docs/wireframes/phone.svg) | ![Start, Today, Desk and Jobs on a phone](docs/phone.jpg) |
+<a href="docs/wireframes/phone.svg"><img src="docs/wireframes/phone.svg" alt="Wireframe of the phone layout" width="49%"></a>
+<a href="docs/phone.jpg"><img src="docs/phone.jpg" alt="Start, Today, Desk and Jobs on a phone" width="49%"></a>
 
-1. Swipe through your best drafts. 2. Tap a draft to open it. 3. Main pages along the bottom.
+1. Swipe through your best drafts.
+2. Tap a draft to open it.
+3. Main pages along the bottom.
 
 The app answers only on the computer it runs on, so this layout is for narrow windows.
 
