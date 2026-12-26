@@ -23,7 +23,7 @@ Nothing is sent or submitted without you.
 
 <img src="docs/tour.webp" alt="A short recording: the start page scrolls through one night, from finding jobs to good morning, then three drafts are opened on the Desk page" width="100%">
 
-Everything in these pictures is the real app running on invented jobs and people. [Open it yourself in two minutes.](#try-it-in-two-minutes)
+This is the real app, running on invented jobs and people. [Open it yourself in two minutes.](#try-it-in-two-minutes)
 
 ## What you get
 
