@@ -1,0 +1,6 @@
+anthropic>=2.0
+requests>=2.31
+PyYAML>=6
+reportlab>=4
+pypdf>=5
+playwright>=1.50

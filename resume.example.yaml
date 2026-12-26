@@ -1,0 +1,29 @@
+# Copy to resume.yaml and make it yours. Alex Example is invented.
+# Tailored PDFs only reorder and select from this file. No AI writes new claims.
+name: ALEX EXAMPLE
+headline: [Software Engineer, Machine Learning, AI Agents]
+contact: ["Example City | +00 0000000000 | {email}", "github.com/example"]   # {email} comes from GMAIL_ADDRESS in .env
+summary: Builds small, reliable AI tools and tests them with real users. Engineering undergraduate, class of 2028.
+education:
+  - {left: "Example Institute of Technology | Engineering", right: "2024 - 2028 (Exp.)"}
+skills:
+  Languages: [Python, SQL, TypeScript]
+  Machine Learning: [PyTorch, LLMs, RAG, Time-series forecasting, Computer Vision]
+  Frameworks & Tools: [FastAPI, React, Docker, Git, PostgreSQL]
+extra_skills:   # true, but not on your PDF. Set ok to true to use one
+  - {ok: false, row: Frameworks & Tools, text: Kubernetes}
+same:   # phrases that mean the same thing
+  - [AI agents, agentic AI, agentic systems]
+  - [Computer Vision, CV]
+  - [PostgreSQL, Postgres]
+  - [LLM, large language model]
+  - [RAG, retrieval-augmented generation, retrieval augmented generation]
+experience:
+  - {left: "Software Intern | Sample Clinic Systems", right: Jun 2026 - Aug 2026, bullets: ["Built a booking service with FastAPI and PostgreSQL, used by three clinics."]}
+projects:
+  - left: "Rehab Tracker"
+    right: 2026
+    bullets: ["Forecasts recovery from daily phone checks with a small PyTorch model.", "Runs AI agents that answer common questions and hand medical ones to a person."]
+more_projects: ["Campus Meter: Time-series forecasting of next-hour demand for 40 power meters."]
+research: []
+achievements: ["2nd place, national student technology contest"]

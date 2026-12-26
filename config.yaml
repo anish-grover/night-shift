@@ -1,0 +1,85 @@
+# Everything you are likely to change lives here.
+search:
+  season: "May to August 2027"
+  roles: [AI intern, machine learning intern, agentic AI intern, LLM engineer intern, software engineering intern, data science intern, embedded systems intern]
+  locations: [Dubai, Abu Dhabi, Sharjah, United Arab Emirates, UAE]
+  allow_remote: true
+  # Web Scout works through these in turn, one per run.
+  web_sources:
+    - UAE company career pages (Careem, Talabat, G42, Ziina, Tabby, Property Finder, AWS, Revolut, ByteDance)
+    - universities and labs in the UAE (MBZUAI, TII, NYU Abu Dhabi, Khalifa University)
+    - Oliv and other UAE student internship platforms
+    - Bayt, Naukrigulf, GulfTalent and foundit Gulf
+    - Internshala, Unstop and other Indian platforms with roles based in the UAE
+    - Wellfound, Hub71, DIFC and in5 startup job pages
+    - Indeed UAE and Glassdoor listings for Dubai and Abu Dhabi
+    - AIESEC and IAESTE technical placements in the UAE
+
+# Company job feeds read directly, with no AI cost. New ones are added
+# automatically when any agent finds a link on one of these systems.
+feeds:
+  - {kind: greenhouse, token: careem}
+  - {kind: greenhouse, token: cloudflare}
+  - {kind: greenhouse, token: deliveroo}
+  - {kind: greenhouse, token: bybit}
+  - {kind: greenhouse, token: okx}
+  - {kind: greenhouse, token: scaleai}
+  - {kind: greenhouse, token: binance}
+  - {kind: ashby, token: ziina}
+  - {kind: ashby, token: cohere}
+  - {kind: ashby, token: openai}
+  - {kind: greenhouse, token: quberesearchandtechnologies}   # added 26 Dec 2026: each lists UAE roles
+  - {kind: greenhouse, token: tamara}
+  - {kind: greenhouse, token: squarepointcapital}
+  - {kind: greenhouse, token: point72}
+  - {kind: greenhouse, token: datadog}
+  - {kind: greenhouse, token: mongodb}
+  - {kind: greenhouse, token: databricks}
+  - {kind: greenhouse, token: coinbase}
+  - {kind: greenhouse, token: gitlab}
+  - {kind: greenhouse, token: opswat}
+  - {kind: greenhouse, token: thunes}
+  - {kind: lever, token: capital}
+  - {kind: ashby, token: snowflake}
+  - {kind: workable, token: bayutdubizzle}
+  - {kind: smartrecruiters, token: DeliveryHero}   # owns Talabat
+  - {kind: workday, token: mastercard.wd1.myworkdayjobs.com/CorporateCareers}
+  - {kind: workday, token: visa.wd5.myworkdayjobs.com/Visa}
+  - {kind: workday, token: salesforce.wd12.myworkdayjobs.com/External_Career_Site}
+  - {kind: workday, token: nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite}
+
+# Alert emails the Boards agent reads from Gmail.
+alert_senders: [linkedin.com, indeed.com, glassdoor.com, bayt.com, naukrigulf.com, gulftalent.com, oliv.com, foundit.ae, internshala.com, unstop.com, unstop.news, wellfound.com]
+
+agents:            # minutes between runs
+  careers:  {every: 30}
+  webscout: {every: 90}
+  boards:   {every: 15}
+  linkedin: {every: 120}
+  founders: {every: 180}
+  contacts: {every: 60}
+  matcher:  {every: 5}
+  writer:   {every: 10}
+  forms:    {every: 10}   # prepares answers for application forms; you submit
+  checker:  {every: 60}   # removes jobs that have closed. No AI cost
+  inbox:    {every: 15}
+  brief:    {every: 15}   # checks whether a morning list, brief or review is due
+
+morning_hour: 7           # local hour for the morning list, so it arrives before 08:00
+brief_hour: 21            # local hour for the end-of-day brief
+keep_awake: true          # while the harness runs, stop a plugged-in Mac idling to sleep
+
+limits:
+  daily_budget_usd: 3.00     # AI agents pause for the day at this estimate
+  min_score: 65              # jobs below this are not drafted
+  max_pending_per_type: 25   # agents stop drafting when your queue is this full
+  founder_emails_per_day: 10
+  follow_up_after_days: 6
+  linkedin_note_chars: 200
+
+models:
+  fast: claude-haiku-5-5     # scoring and reading alerts
+  smart: claude-sonnet-5-6   # web research and writing
+# USD list prices, December 2026. Only used with an API key; Claude Code reports its own cost.
+prices_per_million: {fast: {input: 0.1, output: 0.5}, smart: {input: 2, output: 10}}
+price_per_search: 0.01

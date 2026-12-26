@@ -1,0 +1,13 @@
+services:
+  harness:
+    build: .
+    env_file: .env
+    environment:
+      TZ: Asia/Kolkata   # your local time, for the morning list and briefs
+    restart: unless-stopped
+    ports: ["127.0.0.1:8080:8080"]   # this machine only, never the public internet
+    volumes:
+      - ./data:/app/data
+      - ./config.yaml:/app/config.yaml:ro
+      - ./profile.yaml:/app/profile.yaml:ro
+      - ./resume.yaml:/app/resume.yaml:ro

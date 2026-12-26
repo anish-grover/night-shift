@@ -1,0 +1,15 @@
+# Copy to profile.yaml and make it yours. Facts agents may use on top of resume.yaml.
+# Items with ok: false are hidden from every agent until you change them to ok: true.
+name: Alex Example
+github: https://github.com/example
+linkedin: https://www.linkedin.com/in/example/
+resume_pdf: resume/Resume.pdf   # attached to founder emails you approve
+form:            # used to fill in application forms
+  phone: "+00 0000000000"
+  city: Example City
+  country: Example Country
+  university: Example Institute of Technology
+facts:
+  - {ok: true, text: "Engineering undergraduate, graduating 2028"}
+  - {ok: true, text: "Available for an in-person internship from May to August 2027"}
+  - {ok: false, text: "Demo link: add your best 2-minute demo here"}
