@@ -1,12 +1,29 @@
+<div align="center">
+
 # Night Shift
 
-![The start page: a city at night with the headline "You sleep. Your applications get written."](docs/start.jpg)
+**You sleep. Your applications get written.**
 
-Night Shift is a crew of AI agents that runs on your own computer and does the slow part of finding an internship. They look for openings all day, score each one against your resume, and write the application. You read, change and send.
+AI agents that find internships, tailor your resume and draft every application, on your own computer.<br>
+Nothing is sent or submitted without you.
 
-**Nothing is sent or submitted without you.**
+![MIT licence](https://img.shields.io/badge/licence-MIT-2f6bff?style=flat-square) ![Python 3.12 or newer](https://img.shields.io/badge/python-3.12%2B-12161f?style=flat-square) ![Runs on macOS](https://img.shields.io/badge/runs%20on-macOS-12161f?style=flat-square) ![Uses Claude](https://img.shields.io/badge/uses-Claude-12161f?style=flat-square)
 
-[Try it](#try-it-in-two-minutes) · [Install](#install) · [Make it yours](#make-it-yours) · [How it works](#how-it-works) · [Screens](#screens) · [Problems](#when-something-goes-wrong) · [Licences](#licences)
+[Try it](#try-it-in-two-minutes) · [Install](#install) · [Make it yours](#make-it-yours) · [Screens](#screens) · [How it works](#how-it-works) · [Problems](#when-something-goes-wrong) · [Licences](#licences)
+
+<img src="docs/hero.jpg" alt="Night Shift on a laptop, showing the best four drafts of the day, and on a phone, showing one cover note" width="100%">
+
+</div>
+
+## One night, five steps
+
+<img src="docs/how.png" alt="Five steps. Find: company job lists, web search, job alerts and founders. Score: each job from 0 to 100. Write: a resume and note for each good fit. You send: nothing leaves without your click. Track: see who answered." width="100%">
+
+## Watch it
+
+<img src="docs/tour.webp" alt="A short recording: the start page scrolls through one night, from finding jobs to good morning, then three drafts are opened on the Desk page" width="100%">
+
+Everything in these pictures is the real app running on invented jobs and people. [Open it yourself in two minutes.](#try-it-in-two-minutes)
 
 ## What you get
 
@@ -161,26 +178,73 @@ search:
   founder_places: Berlin or Munich
 ```
 
+## Screens
+
+The numbers in each picture match the notes under it.
+
+### Desk
+
+Where you read and send. This is the page you will use most.
+
+<img src="docs/screen-desk.jpg" alt="The Desk page on a laptop and a phone, with four numbered parts" width="100%">
+
+1. Everything waiting for you.
+2. The draft, which you can edit.
+3. Send, submit or skip.
+4. What they asked for, and the line of your resume that answers it.
+
+### Today
+
+<img src="docs/screen-today.jpg" alt="The Today page on a laptop and a phone, with five numbered parts" width="100%">
+
+1. What is waiting.
+2. Your best four drafts.
+3. Agent activity over 24 hours.
+4. Claude use against your limit.
+5. The four steps, each a link.
+
+### Jobs
+
+<img src="docs/screen-jobs.jpg" alt="The Jobs page on a laptop and a phone, with four numbered parts" width="100%">
+
+1. Search and filter.
+2. Every job, best fit first.
+3. Why it fits and what the post says.
+4. Paste a link to have a job scored and drafted.
+
+### Tracker
+
+<img src="docs/screen-tracker.jpg" alt="The Tracker page on a laptop and a phone, with two numbered parts" width="100%">
+
+1. One column for each stage.
+2. Drag a card when a company answers.
+
+### Start
+
+<img src="docs/screen-start.jpg" alt="The start page on a laptop and a phone, with four numbered parts" width="100%">
+
+1. The idea in one line.
+2. What each agent does through the night.
+3. Scroll to watch one night, step by step.
+4. Straight to the app.
+
+### People, Agents, Reports and Settings
+
+<img src="docs/more.jpg" alt="Four more pages in browser windows: People, Agents, Reports and Settings" width="100%">
+
+## Wireframes
+
+The plan of each page, above the finished one. Contributors can use these to see what belongs where.
+
+<img src="docs/wireframes-phone.jpg" alt="Five phones showing wireframes of Start, Today, Desk, a draft and Tracker, above five phones showing the finished pages" width="100%">
+
+<img src="docs/wireframes-desktop.jpg" alt="The Desk page on a laptop, split down the middle: wireframe on the left, finished app on the right" width="100%">
+
+The app answers only on the computer it runs on, so the phone layout is for narrow windows.
+
 ## How it works
 
-```mermaid
-flowchart LR
-  subgraph Find
-    A[Company feeds]
-    B[Web search]
-    C[Job alerts in Gmail]
-    D[Founders and recruiters]
-  end
-  A & B & C --> M[Matcher: scores 0 to 100]
-  M -->|good fit| W[Writer: resume and drafts]
-  D --> W
-  W --> F[Forms: prepares answers]
-  W --> Y{{You read, change, send}}
-  F --> Y
-  Y --> T[Tracker and briefs]
-```
-
-Every agent is one small job on a timer:
+Twelve agents share the work. Each one is a small job on a timer:
 
 | Agent | Every | What it does |
 | --- | --- | --- |
@@ -200,81 +264,6 @@ Every agent is one small job on a timer:
 It is one Python program with a SQLite database and a React web app. There is no account and no server of ours.
 
 **About the resume match score.** No official ATS score exists, because each employer's system differs. This one reads the finished PDF: 80 points for the skills the job names, and 20 for readable contact details and headings on one page. It is advice and never blocks an application.
-
-## Screens
-
-All screenshots show invented data. The wireframe on the left shows the plan of each page. Click any picture to enlarge it.
-
-### Start
-
-What happens in one night, told as you scroll.
-
-<a href="docs/wireframes/start.svg"><img src="docs/wireframes/start.svg" alt="Wireframe of the start page" width="49%"></a>
-<a href="docs/start.jpg"><img src="docs/start.jpg" alt="The start page" width="49%"></a>
-
-1. The idea in one line.
-2. What each agent does through the night.
-3. Sections that move as you scroll.
-4. Straight to the app.
-
-### Today
-
-<a href="docs/wireframes/today.svg"><img src="docs/wireframes/today.svg" alt="Wireframe of the Today page" width="49%"></a>
-<a href="docs/today.jpg"><img src="docs/today.jpg" alt="The Today page" width="49%"></a>
-
-1. What is waiting.
-2. Your best four drafts.
-3. Agent activity over 24 hours.
-4. Claude use against your limit.
-5. The four steps, each a link.
-
-### Desk
-
-Where you read and send. This is the page you will use most.
-
-<a href="docs/wireframes/desk.svg"><img src="docs/wireframes/desk.svg" alt="Wireframe of the Desk page" width="49%"></a>
-<a href="docs/desk.jpg"><img src="docs/desk.jpg" alt="The Desk page" width="49%"></a>
-
-1. Everything waiting for you.
-2. The draft, which you can edit.
-3. Send, submit or skip.
-4. What they asked for, and the line of your resume that answers it.
-
-### Jobs
-
-<a href="docs/wireframes/jobs.svg"><img src="docs/wireframes/jobs.svg" alt="Wireframe of the Jobs page" width="49%"></a>
-<a href="docs/jobs.jpg"><img src="docs/jobs.jpg" alt="The Jobs page" width="49%"></a>
-
-1. Search and filter.
-2. Every job, best fit first.
-3. Why it fits and what the post says.
-4. Paste a link to have a job scored and drafted.
-
-### Tracker
-
-<a href="docs/wireframes/tracker.svg"><img src="docs/wireframes/tracker.svg" alt="Wireframe of the Tracker page" width="49%"></a>
-<a href="docs/tracker.jpg"><img src="docs/tracker.jpg" alt="The Tracker page" width="49%"></a>
-
-1. One column for each stage.
-2. Drag a card when a company answers.
-
-### People, Agents, Reports and Settings
-
-<a href="docs/people.jpg"><img src="docs/people.jpg" alt="The People page" width="49%"></a>
-<a href="docs/agents.jpg"><img src="docs/agents.jpg" alt="The Agents page" width="49%"></a>
-<a href="docs/reports.jpg"><img src="docs/reports.jpg" alt="The Reports page" width="49%"></a>
-<a href="docs/settings.jpg"><img src="docs/settings.jpg" alt="The Settings page" width="49%"></a>
-
-### On a phone-sized screen
-
-<a href="docs/wireframes/phone.svg"><img src="docs/wireframes/phone.svg" alt="Wireframe of the phone layout" width="49%"></a>
-<a href="docs/phone.jpg"><img src="docs/phone.jpg" alt="Start, Today, Desk and Jobs on a phone" width="49%"></a>
-
-1. Swipe through your best drafts.
-2. Tap a draft to open it.
-3. Main pages along the bottom.
-
-The app answers only on the computer it runs on, so this layout is for narrow windows.
 
 ## Your data
 
